@@ -78,11 +78,16 @@ func handleInsertNumber() {
 }
 
 func handleStructExample() {
+	type EducationDetail struct {
+		Name   string
+		Degree string
+	}
+
 	type Education struct {
-		ElementarySchool string
-		MiddleSchool     string
-		HighSchool       string
-		University       string
+		ElementarySchool EducationDetail
+		MiddleSchool     EducationDetail
+		HighSchool       EducationDetail
+		University       EducationDetail
 	}
 
 	type Identity struct {
@@ -103,28 +108,38 @@ func handleStructExample() {
 		Phone:    "123-456-7890",
 		Marriage: true,
 		Education: Education{
-			ElementarySchool: "SD Negeri Bantar Gebang II",
-			MiddleSchool:     "SMP Negeri 10 Kota Bekasi",
-			HighSchool:       "SMK Negeri 2 Kota Bekasi",
-			University:       "Universitas Gadjah Mada",
+			ElementarySchool: EducationDetail{
+				Name:   "SD Negeri Bantar Gebang II",
+				Degree: "Elementary School Certificate",
+			},
+			MiddleSchool: EducationDetail{
+				Name:   "SMP Negeri 10 Kota Bekasi",
+				Degree: "Junior High School Certificate",
+			},
+			HighSchool: EducationDetail{
+				Name:   "SMK Negeri 2 Kota Bekasi",
+				Degree: "Software Engineering",
+			},
+			University: EducationDetail{
+				Name:   "Universitas Gadjah Mada",
+				Degree: "Bachelor of Philosophy",
+			},
 		},
 	}
 
 	fmt.Printf(
-		"Name: %s\nPhoto: %s\nEmail: %s\nAge: %d\nPhone: %s\nMarriage: %t\nEducation:\n  Elementary School: %s\n  Middle School: %s\n  High School: %s\n  University: %s\n",
+		"Name: %s\nPhoto: %s\nEmail: %s\nAge: %d\nPhone: %s\nMarriage: %t\nEducation:\n  Elementary School: %s (%s)\n  Middle School: %s (%s)\n  High School: %s (%s)\n  University: %s (%s)\n\n",
 		identity.Name,
 		identity.Photo,
 		identity.Email,
 		identity.Age,
 		identity.Phone,
 		identity.Marriage,
-		identity.Education.ElementarySchool,
-		identity.Education.MiddleSchool,
-		identity.Education.HighSchool,
-		identity.Education.University,
+		identity.Education.ElementarySchool.Name, identity.Education.ElementarySchool.Degree,
+		identity.Education.MiddleSchool.Name, identity.Education.MiddleSchool.Degree,
+		identity.Education.HighSchool.Name, identity.Education.HighSchool.Degree,
+		identity.Education.University.Name, identity.Education.University.Degree,
 	)
-
-	fmt.Print("\n")
 }
 
 func main() {
