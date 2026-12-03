@@ -2,19 +2,20 @@ package main
 
 import "fmt"
 
-var r float32 = 7.0
+func circleArea(r uint32) float32 {
+	return 3.14 * float32(r*r)
+}
 
-const pi float32 = 3.14
+func circleCircumference(r uint32) float32 {
+	return 2 * 3.14 * float32(r)
+}
+
+func circleAreaAndCircumference(r uint32) (float32, float32) {
+	return circleArea(r), circleCircumference(r)
+}
 
 func main() {
-	circleArea(pi * r * r)
-	circleCircumference(pi * r * 2)
-}
-
-func circleArea(area float32) {
-	fmt.Println("Luas Lingkaran: ", area)
-}
-
-func circleCircumference(circumference float32) {
-	fmt.Println("Keliling Lingkaran: ", circumference)
+	var radius uint32 = 5
+	area, circumference := circleAreaAndCircumference(radius)
+	fmt.Printf("Radius: %d, Area: %.2f, Circumference: %.2f\n", radius, area, circumference)
 }
