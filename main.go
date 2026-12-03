@@ -10,8 +10,10 @@ func circleCircumference(r uint32) float32 {
 	return 2 * 3.14 * float32(r)
 }
 
-func circleAreaAndCircumference(r uint32) (float32, float32) {
-	return circleArea(r), circleCircumference(r)
+func circleAreaAndCircumference(r uint32) (area float32, circumference float32) {
+	area = circleArea(r)
+	circumference = circleCircumference(r)
+	return
 }
 
 func main() {
