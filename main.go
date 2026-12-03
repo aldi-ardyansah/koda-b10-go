@@ -3,17 +3,18 @@ package main
 import "fmt"
 
 var r float32 = 7.0
-var pi float32 = 3.14
+
+const pi float32 = 3.14
 
 func main() {
-	printCircleArea()
-	printCircleCircumference()
+	circleArea(pi * r * r)
+	circleCircumference(pi * r * 2)
 }
 
-func printCircleArea() {
-	fmt.Println("Luas Lingkaran: ", pi*r*r)
+func circleArea(area float32) {
+	fmt.Println("Luas Lingkaran: ", area)
 }
 
-func printCircleCircumference() {
-	fmt.Println("Keliling Lingkaran: ", pi*r*2)
+func circleCircumference(circumference float32) {
+	fmt.Println("Keliling Lingkaran: ", circumference)
 }
