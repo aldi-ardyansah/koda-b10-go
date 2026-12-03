@@ -56,6 +56,77 @@ func handleTriangle(scanner *bufio.Scanner) {
 	}
 }
 
+func handleInsertNumber() {
+	scores := []int{50, 75, 66, 20, 32, 90}
+	target := 66
+	newValue := 88
+
+	for i, v := range scores {
+		if v == target {
+
+			left := scores[:i+1]
+			right := scores[i+1:]
+
+			scores = append(left, append([]int{newValue}, right...)...)
+			break
+		}
+	}
+
+	for i, score := range scores {
+		fmt.Printf("Index %d: %d\n", i, score)
+	}
+}
+
+func handleStructExample() {
+	type Education struct {
+		ElementarySchool string
+		MiddleSchool     string
+		HighSchool       string
+		University       string
+	}
+
+	type Identity struct {
+		Name      string
+		Photo     string
+		Email     string
+		Age       int
+		Phone     string
+		Marriage  bool
+		Education Education
+	}
+
+	identity := Identity{
+		Name:     "Aldi Dwi Ardyansah",
+		Photo:    "aldi.jpg",
+		Email:    "aldi@mail.com",
+		Age:      28,
+		Phone:    "123-456-7890",
+		Marriage: true,
+		Education: Education{
+			ElementarySchool: "SD Negeri Bantar Gebang II",
+			MiddleSchool:     "SMP Negeri 10 Kota Bekasi",
+			HighSchool:       "SMK Negeri 2 Kota Bekasi",
+			University:       "Universitas Gadjah Mada",
+		},
+	}
+
+	fmt.Printf(
+		"Name: %s\nPhoto: %s\nEmail: %s\nAge: %d\nPhone: %s\nMarriage: %t\nEducation:\n  Elementary School: %s\n  Middle School: %s\n  High School: %s\n  University: %s\n",
+		identity.Name,
+		identity.Photo,
+		identity.Email,
+		identity.Age,
+		identity.Phone,
+		identity.Marriage,
+		identity.Education.ElementarySchool,
+		identity.Education.MiddleSchool,
+		identity.Education.HighSchool,
+		identity.Education.University,
+	)
+
+	fmt.Print("\n")
+}
+
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
@@ -63,17 +134,23 @@ func main() {
 		fmt.Println("=== Choose Menu ===")
 		fmt.Println("1. Calculate Circle (Area & Circumference)")
 		fmt.Println("2. Draw Inverted Triangle")
+		fmt.Println("3. Insert Number on Slice")
+		fmt.Println("4. Struct Example")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
-
 		scanner.Scan()
 		choice := scanner.Text()
+		fmt.Print("\n")
 
 		switch choice {
 		case "1":
 			handleCircle(scanner)
 		case "2":
 			handleTriangle(scanner)
+		case "3":
+			handleInsertNumber()
+		case "4":
+			handleStructExample()
 		case "0":
 			fmt.Println("Goodbye!")
 			return
