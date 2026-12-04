@@ -11,12 +11,24 @@ import (
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
 
+	user := []string{
+		"Aldi Dwi Ardyansah",
+		"Rani Rahma",
+		"Rima Aviyani",
+		"Erin Karlina",
+		"Karmawan",
+		"Yulih",
+		"Wati Nurwati",
+		"Tatang",
+	}
+
 	for {
 		fmt.Println("=== Choose Menu ===")
 		fmt.Println("1. Calculate Circle (Area & Circumference)")
 		fmt.Println("2. Draw Inverted Triangle")
 		fmt.Println("3. Insert Number on Slice")
 		fmt.Println("4. Struct Example")
+		fmt.Println("5. Name Searching")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -40,6 +52,8 @@ func main() {
 			internal.HandleInsertNumber()
 		case "4":
 			internal.HandleStructExample()
+		case "5":
+			internal.HandleNameSearching(user, scanner)
 		case "0":
 			fmt.Println("Goodbye!")
 			return
