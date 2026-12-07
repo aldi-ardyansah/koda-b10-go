@@ -3,9 +3,12 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/circle"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/namesearching"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/number"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/structexample"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/triangle"
 	"os"
-
-	"github.com/aldi-ardyansah/koda-b10-go/internal"
 )
 
 func main() {
@@ -45,15 +48,15 @@ func main() {
 
 		switch choice {
 		case "1":
-			internal.HandleCircle(scanner)
+			circle.HandleCircle(scanner)
 		case "2":
-			internal.HandleTriangle(scanner)
+			triangle.HandleTriangle(scanner)
 		case "3":
-			internal.HandleInsertNumber()
+			number.HandleInsertNumber()
 		case "4":
-			internal.HandleStructExample()
+			structexample.HandleStructExample()
 		case "5":
-			internal.HandleNameSearching(user, scanner)
+			namesearching.HandleNameSearching(user, scanner)
 		case "0":
 			fmt.Println("Goodbye!")
 			return

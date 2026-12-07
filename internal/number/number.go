@@ -1,4 +1,4 @@
-package internal
+package number
 
 import "fmt"
 
@@ -7,16 +7,17 @@ func HandleInsertNumber() {
 	target := 66
 	newValue := 88
 
+	result := make([]int, 0, len(scores)+1)
 	for i, value := range scores {
 		if value == target {
-			scores = append(scores, 0)
-			copy(scores[i+2:], scores[i+1:])
-			scores[i+1] = newValue
+			result = append(result, scores[:i+1]...)
+			result = append(result, newValue)
+			result = append(result, scores[i+1:]...)
 			break
 		}
 	}
 
-	for i, score := range scores {
+	for i, score := range result {
 		fmt.Printf("Index %d: %d\n", i, score)
 	}
 }

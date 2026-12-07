@@ -1,4 +1,4 @@
-package internal
+package circle
 
 import (
 	"bufio"

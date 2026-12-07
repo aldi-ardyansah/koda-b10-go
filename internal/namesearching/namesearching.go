@@ -1,4 +1,4 @@
-package internal
+package namesearching
 
 import (
 	"bufio"
@@ -7,7 +7,7 @@ import (
 )
 
 func SearchPerson(users []string, keyword string) []string {
-	var results []string
+	results := make([]string, 0)
 
 	keyword = strings.TrimSpace(strings.ToLower(keyword))
 	if keyword == "" {
