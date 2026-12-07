@@ -1,4 +1,4 @@
-package circle
+package minitask1
 
 import (
 	"bufio"

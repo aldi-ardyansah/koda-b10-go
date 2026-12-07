@@ -5,26 +5,15 @@ import (
 	"fmt"
 	"os"
 
-	circle "github.com/aldi-ardyansah/koda-b10-go/internal/minitask1"
-	triangle "github.com/aldi-ardyansah/koda-b10-go/internal/minitask2"
-	number "github.com/aldi-ardyansah/koda-b10-go/internal/minitask3"
-	structexample "github.com/aldi-ardyansah/koda-b10-go/internal/minitask4"
-	namesearching "github.com/aldi-ardyansah/koda-b10-go/internal/minitask5"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask1"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask2"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask3"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask4"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask5"
 )
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-
-	user := []string{
-		"Aldi Dwi Ardyansah",
-		"Rani Rahma",
-		"Rima Aviyani",
-		"Erin Karlina",
-		"Karmawan",
-		"Yulih",
-		"Wati Nurwati",
-		"Tatang",
-	}
 
 	for {
 		fmt.Println("=== Choose Menu ===")
@@ -49,15 +38,15 @@ func main() {
 
 		switch choice {
 		case "1":
-			circle.HandleCircle(scanner)
+			minitask1.HandleCircle(scanner)
 		case "2":
-			triangle.HandleTriangle(scanner)
+			minitask2.HandleTriangle(scanner)
 		case "3":
-			number.HandleInsertNumber()
+			minitask3.HandleInsertNumber()
 		case "4":
-			structexample.HandleStructExample()
+			minitask4.HandleStructExample()
 		case "5":
-			namesearching.HandleNameSearching(user, scanner)
+			minitask5.HandleNameSearching(minitask5.User, scanner)
 		case "0":
 			fmt.Println("Goodbye!")
 			return

@@ -1,10 +1,21 @@
-package namesearching
+package minitask5
 
 import (
 	"bufio"
 	"fmt"
 	"strings"
 )
+
+var User = []string{
+	"Aldi Dwi Ardyansah",
+	"Rani Rahma",
+	"Rima Aviyani",
+	"Erin Karlina",
+	"Karmawan",
+	"Yulih",
+	"Wati Nurwati",
+	"Tatang",
+}
 
 func SearchPerson(users []string, keyword string) []string {
 	results := make([]string, 0)

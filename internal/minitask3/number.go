@@ -1,4 +1,4 @@
-package number
+package minitask3
 
 import "fmt"
 

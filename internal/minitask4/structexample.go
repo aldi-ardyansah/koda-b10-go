@@ -1,4 +1,4 @@
-package structexample
+package minitask4
 
 import (
 	"fmt"

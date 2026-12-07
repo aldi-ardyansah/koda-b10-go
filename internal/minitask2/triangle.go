@@ -1,4 +1,4 @@
-package triangle
+package minitask2
 
 import (
 	"bufio"
