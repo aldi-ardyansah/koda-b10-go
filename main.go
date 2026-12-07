@@ -10,6 +10,7 @@ import (
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask3"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask4"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask5"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask6"
 )
 
 func main() {
@@ -22,6 +23,7 @@ func main() {
 		fmt.Println("3. Insert Number on Slice")
 		fmt.Println("4. Struct Example")
 		fmt.Println("5. Name Searching")
+		fmt.Println("6. Error Handling Example")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -47,11 +49,13 @@ func main() {
 			minitask4.HandleStructExample()
 		case "5":
 			minitask5.HandleNameSearching(minitask5.User, scanner)
+		case "6":
+			minitask6.HandleErrorHandling()
 		case "0":
 			fmt.Println("Goodbye!")
 			return
 		default:
-			fmt.Println("Invalid choice! Please select 1, 2, 3, 4, 5, or 0.")
+			fmt.Println("Invalid choice! Please select 1, 2, 3, 4, 5, 6, or 0.")
 		}
 
 		fmt.Println()
