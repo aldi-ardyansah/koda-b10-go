@@ -12,6 +12,7 @@ import (
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask5"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask6"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask7"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask8"
 )
 
 func main() {
@@ -26,6 +27,7 @@ func main() {
 		fmt.Println("5. Name Searching")
 		fmt.Println("6. Error Handling Example")
 		fmt.Println("7. Method Greet")
+		fmt.Println("8. Checkout System")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -55,6 +57,8 @@ func main() {
 			minitask6.HandleErrorHandling()
 		case "7":
 			minitask7.HandleGreet()
+		case "8":
+			minitask8.HandleCheckout()
 		case "0":
 			fmt.Println("Goodbye!")
 			return

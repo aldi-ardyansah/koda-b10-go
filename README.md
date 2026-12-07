@@ -19,3 +19,15 @@
 ## Minitask 5
 
 ### Membuat Program Pencarian Nama
+
+## Minitask 6
+
+### Membuat Error Handling
+
+## Minitask 7
+
+### Membuat Method
+
+## Minitask 8
+
+### Membuat Checkout System
