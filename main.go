@@ -3,12 +3,13 @@ package main
 import (
 	"bufio"
 	"fmt"
-	"github.com/aldi-ardyansah/koda-b10-go/internal/circle"
-	"github.com/aldi-ardyansah/koda-b10-go/internal/namesearching"
-	"github.com/aldi-ardyansah/koda-b10-go/internal/number"
-	"github.com/aldi-ardyansah/koda-b10-go/internal/structexample"
-	"github.com/aldi-ardyansah/koda-b10-go/internal/triangle"
 	"os"
+
+	circle "github.com/aldi-ardyansah/koda-b10-go/internal/minitask1"
+	triangle "github.com/aldi-ardyansah/koda-b10-go/internal/minitask2"
+	number "github.com/aldi-ardyansah/koda-b10-go/internal/minitask3"
+	structexample "github.com/aldi-ardyansah/koda-b10-go/internal/minitask4"
+	namesearching "github.com/aldi-ardyansah/koda-b10-go/internal/minitask5"
 )
 
 func main() {
