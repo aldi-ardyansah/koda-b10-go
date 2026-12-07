@@ -51,7 +51,7 @@ func main() {
 			fmt.Println("Goodbye!")
 			return
 		default:
-			fmt.Println("Invalid choice! Please select 1, 2, 3, 4, or 0.")
+			fmt.Println("Invalid choice! Please select 1, 2, 3, 4, 5, or 0.")
 		}
 
 		fmt.Println()
