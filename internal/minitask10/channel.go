@@ -17,11 +17,11 @@ func sendMessage(ch chan<- Message, sender string, content string) {
 }
 
 func whiteboard(ch <-chan Message) {
-	fmt.Println("=== PAPAN TULIS KELUARGA ===")
+	fmt.Println("===== PAPAN TULIS KELUARGA =====")
 	for msg := range ch {
 		fmt.Printf("[%s]: %s\n", msg.Sender, msg.Content)
 	}
-	fmt.Println("============================")
+	fmt.Println("================================")
 }
 
 func Channel() {
