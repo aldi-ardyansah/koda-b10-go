@@ -8,8 +8,8 @@ import (
 
 func HandleErrorHandling() {
 	var (
-		pathValid     = "internal/minitask6/errorhandling.go"
-		pathInvalid   = "internal/minitask6/invalidfile.go"
+		pathValid     = "internal/minitask6/file.txt"
+		pathInvalid   = "internal/minitask6/invalidfile.txt"
 		pathDirectory = "internal/minitask6/"
 	)
 
