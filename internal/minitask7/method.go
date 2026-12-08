@@ -24,8 +24,16 @@ func (p *Person) GreetPerson() {
 	fmt.Printf("Halo %s (%s) dari %s. Selamat datang!\n", p.Name, p.Phone, p.Address)
 }
 
+func (p *Person) ChangePerson(newName string) {
+	p.Name = newName
+}
+
 func HandleGreet() {
 	person := NewPerson("Aldi", "Subang", "08123456789")
+	person.PrintPerson()
+	person.GreetPerson()
+
+	person.ChangePerson("Budi")
 	person.PrintPerson()
 	person.GreetPerson()
 }
