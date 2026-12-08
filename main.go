@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask1"
+	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask10"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask2"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask3"
 	"github.com/aldi-ardyansah/koda-b10-go/internal/minitask4"
@@ -30,6 +31,7 @@ func main() {
 		fmt.Println("7. Method Greet")
 		fmt.Println("8. Checkout System")
 		fmt.Println("9. Daily Routine")
+		fmt.Println("10. Channel")
 		fmt.Println("0. Exit")
 		fmt.Print("Choose an option: ")
 
@@ -63,6 +65,8 @@ func main() {
 			minitask8.HandleCheckout()
 		case "9":
 			minitask9.DailyRoutine()
+		case "10":
+			minitask10.Channel()
 		case "0":
 			fmt.Println("Goodbye!")
 			return

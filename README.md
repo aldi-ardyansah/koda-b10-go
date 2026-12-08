@@ -31,3 +31,11 @@
 ## Minitask 8
 
 ### Membuat Checkout System
+
+## Minitask 9
+
+### Membuat Rutinitas Pekerja
+
+## Minitask 10
+
+### Membuat Papan Tulis Keluarga Menggunakan Channel
