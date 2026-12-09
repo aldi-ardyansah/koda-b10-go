@@ -1,19 +1,14 @@
 package minitask10
 
-import (
-	"fmt"
-)
+import "fmt"
 
 type Message struct {
 	Sender  string
 	Content string
 }
 
-func sendMessage(ch chan<- Message, sender string, content string) {
-	ch <- Message{
-		Sender:  sender,
-		Content: content,
-	}
+func sendMessage(ch chan<- Message, msg Message) {
+	ch <- msg
 }
 
 func whiteboard(ch <-chan Message) {
@@ -25,21 +20,21 @@ func whiteboard(ch <-chan Message) {
 }
 
 func Channel() {
-	boardChannel := make(chan Message)
+	ch := make(chan Message)
 
-	messageList := []Message{
-		{Sender: "Ayah", Content: "Jangan lupa kunci pintu pagar nanti malam."},
-		{Sender: "Ibu", Content: "Sayur asem ada di meja makan."},
-		{Sender: "Kakak", Content: "Aku pulang agak telat, ada kerja kelompok."},
-		{Sender: "Adik", Content: "Kak, tolong belikan tisu kalau lewat Alfamart."},
+	messages := []Message{
+		{"Ayah", "Jangan lupa kunci pintu pagar nanti malam."},
+		{"Ibu", "Sayur asem ada di meja makan."},
+		{"Kakak", "Aku pulang agak telat, ada kerja kelompok."},
+		{"Adik", "Kak, tolong belikan tisu kalau lewat Alfamart."},
 	}
 
 	go func() {
-		for _, m := range messageList {
-			sendMessage(boardChannel, m.Sender, m.Content)
+		for _, msg := range messages {
+			sendMessage(ch, msg)
 		}
-		close(boardChannel)
+		close(ch)
 	}()
 
-	whiteboard(boardChannel)
+	whiteboard(ch)
 }

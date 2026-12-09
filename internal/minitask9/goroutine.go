@@ -6,46 +6,25 @@ import (
 	"time"
 )
 
-func wakeUp() {
-	time.Sleep(time.Millisecond * 200)
-	fmt.Println("Wake Up")
-}
-
-func morningPray() {
-	time.Sleep(time.Millisecond * 200)
-	fmt.Println("Morning Pray")
-}
-
-func takeABath() {
-	time.Sleep(time.Millisecond * 200)
-	fmt.Println("Take a Bath")
-}
-
-func breakFast() {
-	time.Sleep(time.Millisecond * 200)
-	fmt.Println("Breakfast")
-}
+func wakeUp()      { time.Sleep(200 * time.Millisecond); fmt.Println("Wake Up") }
+func morningPray() { time.Sleep(200 * time.Millisecond); fmt.Println("Morning Pray") }
+func takeABath()   { time.Sleep(200 * time.Millisecond); fmt.Println("Take a Bath") }
+func breakFast()   { time.Sleep(200 * time.Millisecond); fmt.Println("Breakfast") }
 
 func DailyRoutine() {
 	var wg sync.WaitGroup
 
-	wg.Go(func() {
-		wakeUp()
-	})
+	tasks := []func(){
+		wakeUp,
+		morningPray,
+		takeABath,
+		breakFast,
+	}
 
-	wg.Go(func() {
-		morningPray()
-	})
-
-	wg.Go(func() {
-		takeABath()
-	})
-
-	wg.Go(func() {
-		breakFast()
-	})
+	for _, task := range tasks {
+		wg.Go(task)
+	}
 
 	wg.Wait()
-
 	fmt.Println("Berangkat Kerja")
 }
